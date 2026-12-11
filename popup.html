@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { width: 250px; margin: 0; padding: 14px; font: 14px system-ui, sans-serif; }
+  label { display: block; margin: 6px 0; }
+  input[type=number] { width: 100%; box-sizing: border-box; padding: 6px; margin-top: 4px; }
+  button { width: 100%; padding: 8px; margin: 8px 0; font-weight: 600; cursor: pointer; }
+  h1 { margin: 0 0 8px; font-size: 18px; }
+  .warning { background: #fff3cd; color: #5c4400; border: 1px solid #e0b000; border-radius: 6px; padding: 8px; font-size: 12px; }
+  .counts { display: flex; gap: 8px; margin: 10px 0; text-align: center; font-size: 12px; }
+  .counts div { flex: 1; border: 1px solid #ccc; border-radius: 6px; padding: 6px; }
+  .counts b { display: block; font-size: 20px; }
+  hr { border: 0; border-top: 1px solid #ccc; }
+  input:disabled { opacity: .4; cursor: not-allowed; }
+  #error { color: #b00020; }
+</style>
+<h1>X Post Dltr</h1>
+<div class="warning"><strong>Warning:</strong> X forbids automating its website. Using this can get your account suspended, even permanently. Deleted posts cannot be restored.</div>
+<div class="counts">
+  <div><b id="deletedPosts">0</b>posts deleted</div>
+  <div><b id="undoneReposts">0</b>reposts undone</div>
+</div>
+<label><input type="checkbox" id="posts" checked> Delete my posts and replies</label>
+<label><input type="checkbox" id="reposts"> Undo my reposts</label>
+<label>How many?<input type="number" id="amount" min="1" step="1" value="3"></label>
+<label><input type="checkbox" id="all"> No limit (all posts)</label>
+<button id="run">Run deletion</button>
+<div id="error"></div>
+<hr>
+<label><input type="checkbox" id="test"> Test run (only outline, delete nothing)</label>
+<script src="popup.js"></script>

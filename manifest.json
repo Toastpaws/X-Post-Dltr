@@ -1,0 +1,45 @@
+{
+  "manifest_version": 2,
+  "name": "X Post Dltr",
+  "version": "1.2",
+  "description": "Deletes your own posts and undoes your reposts on x.com.",
+  "browser_action": {
+    "default_title": "X Post Dltr",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "post-cleanup@local",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "https://x.com/*",
+    "storage"
+  ],
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  }
+}
